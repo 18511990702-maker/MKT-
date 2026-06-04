@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新增案例 — 客户案例知识库</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#F4F1EA;--card:#FBFAF6;--ink:#1C1B19;--ink-soft:#56524A;--ink-faint:#8C877B;
+    --line:#E2DBCC;--line-strong:#D2C9B6;--accent:#B4451F;--accent-deep:#8A3417;--teal:#14655B;
+    --shadow:0 1px 2px rgba(28,27,25,.04),0 8px 24px rgba(28,27,25,.06)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'IBM Plex Sans',system-ui,sans-serif;color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;
+    background:radial-gradient(120% 80% at 100% 0%,rgba(180,69,31,.05),transparent 50%),var(--paper)}
+  ::selection{background:var(--accent);color:#fff}
+  a{color:inherit}
+  .topnav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:14px 40px;background:rgba(244,241,234,.82);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+  .brand .glyph{width:30px;height:30px;border-radius:8px;background:var(--ink);color:var(--paper);font-family:'Fraunces',serif;font-weight:600;font-size:16px;display:flex;align-items:center;justify-content:center}
+  .brand b{font-family:'Fraunces',serif;font-weight:600;font-size:16px;letter-spacing:-.01em}
+  .navlinks{display:flex;align-items:center;gap:6px}
+  .nl{font-size:14px;color:var(--ink-soft);text-decoration:none;padding:8px 14px;border-radius:9px;transition:.15s}
+  .nl:hover{background:rgba(210,201,182,.4);color:var(--ink)}.nl.active{color:var(--ink);font-weight:500}
+
+  .wrap{max-width:780px;margin:0 auto;padding:36px 32px 90px}
+  .mark{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.22em;color:var(--accent);text-transform:uppercase;margin-bottom:10px}
+  h1.title{font-family:'Fraunces',serif;font-weight:600;font-size:34px;letter-spacing:-.02em;line-height:1.05}
+  .intro{font-size:14px;color:var(--ink-soft);margin-top:10px}
+  .note{background:#FFF6E9;border:1px solid #E8C99A;border-radius:12px;padding:13px 18px;margin:22px 0 6px;font-size:13px;color:var(--accent-deep);line-height:1.6}
+
+  .group{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-top:20px;box-shadow:var(--shadow)}
+  .group h2{font-family:'Fraunces',serif;font-weight:600;font-size:18px;margin-bottom:4px}
+  .group .gh{font-size:12.5px;color:var(--ink-faint);margin-bottom:18px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:560px){.row{grid-template-columns:1fr}}
+  .field{margin-bottom:16px}
+  .field:last-child{margin-bottom:0}
+  label{display:block;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:7px}
+  label .req{color:var(--accent)}
+  input,select,textarea{width:100%;font-family:inherit;font-size:14.5px;color:var(--ink);background:var(--paper);
+    border:1px solid var(--line-strong);border-radius:10px;padding:11px 13px;transition:.15s}
+  textarea{resize:vertical;min-height:90px;line-height:1.6}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(180,69,31,.1)}
+  .help{font-size:11.5px;color:var(--ink-faint);margin-top:6px}
+  .metric-row{display:grid;grid-template-columns:1fr 1.4fr;gap:12px;margin-bottom:10px}
+
+  .actions{position:sticky;bottom:0;margin-top:26px;padding:16px 0;background:linear-gradient(transparent,var(--paper) 30%);display:flex;gap:12px;flex-wrap:wrap}
+  .btn{font-family:inherit;font-size:14px;cursor:pointer;border-radius:11px;padding:12px 20px;border:1px solid var(--accent);background:var(--accent);color:#fff;transition:.15s}
+  .btn:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+  .btn.ghost{background:var(--card);color:var(--ink-soft);border-color:var(--line-strong)}
+  .btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+  .err{color:var(--accent);font-size:13px;margin-top:10px;display:none}
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <a class="brand" href="index.html"><span class="glyph">悟</span><b>悟空 · 最佳实践</b></a>
+  <div class="navlinks">
+    <a class="nl" href="index.html">案例库</a>
+    <a class="nl" href="dashboard.html">仪表盘</a>
+    <a class="nl active" href="add.html">＋ 新增案例</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="mark" id="eyebrow">Add a case</div>
+  <h1 class="title" id="pageTitle">新增最佳实践案例</h1>
+  <p class="intro">按模板填写客户案例信息。保存后会立即出现在案例库与仪表盘里。</p>
+  <div class="note">
+    站点为纯静态：保存仅写入<b>当前浏览器</b>。完成后请点「下载详情页 HTML」放入 <code>cases/</code> 目录，并点「导出 data/cases.js」替换数据文件后提交，团队即可同步。
+  </div>
+
+  <div class="group">
+    <h2>基本信息</h2>
+    <div class="gh">案例卡与详情页头部展示的内容。</div>
+    <div class="row">
+      <div class="field"><label>文件名 slug <span class="req">*</span></label><input id="f_slug" placeholder="英文，如 acme-cloud"><div class="help">对应 cases/&lt;slug&gt;.html，只用小写字母、数字、连字符</div></div>
+      <div class="field"><label>行业 <span class="req">*</span></label><select id="f_industry"></select></div>
+    </div>
+    <div class="row">
+      <div class="field"><label>客户名 <span class="req">*</span></label><input id="f_client" placeholder="如 某股份制银行 / 醉清风"></div>
+      <div class="field"><label>案例标题 <span class="req">*</span></label><input id="f_title" placeholder="如 两地三中心容灾"></div>
+    </div>
+    <div class="field"><label>一句话简介</label><textarea id="f_summary" style="min-height:64px" placeholder="这个案例为客户解决了什么、带来什么价值"></textarea></div>
+    <div class="field"><label>覆盖场景</label><input id="f_scenarios" placeholder="用逗号分隔，如：高可用容灾, 降本优化"><div class="help">这些会成为可筛选的场景标签</div></div>
+    <div class="row">
+      <div class="field"><label>维护人</label><input id="f_owner" placeholder="你的名字"></div>
+      <div class="field"><label>日期</label><input id="f_date" type="date"></div>
+    </div>
+    <div class="field"><label>封面图 URL（可选）</label><input id="f_cover" placeholder="留空则用占位图；可填 assets/covers/xxx.png 或外链"></div>
+  </div>
+
+  <div class="group">
+    <h2>关键指标</h2>
+    <div class="gh">2~3 个最有冲击力的硬数字，案例卡和详情页顶部展示。</div>
+    <div class="metric-row"><input id="f_m0v" placeholder="值，如 <5min"><input id="f_m0l" placeholder="说明，如 RTO 恢复时间"></div>
+    <div class="metric-row"><input id="f_m1v" placeholder="值，如 99.99%"><input id="f_m1l" placeholder="说明，如 系统可用性"></div>
+    <div class="metric-row"><input id="f_m2v" placeholder="值（可留空）"><input id="f_m2l" placeholder="说明（可留空）"></div>
+  </div>
+
+  <div class="group">
+    <h2>详情内容</h2>
+    <div class="gh">用于生成详情页。每行一段；以 - 开头的行会渲染成要点列表。可留空，之后再补。</div>
+    <div class="field"><label>客户背景与痛点</label><textarea id="f_bg" placeholder="客户是谁、原本状况、暴露的问题&#10;- 痛点一&#10;- 痛点二"></textarea></div>
+    <div class="field"><label>方案架构</label><textarea id="f_arch" placeholder="整体思路与关键模块&#10;- 模块一&#10;- 模块二"></textarea></div>
+    <div class="field"><label>实施要点</label><textarea id="f_impl" placeholder="关键环节与做法"></textarea></div>
+    <div class="field"><label>成果与价值</label><textarea id="f_result" placeholder="上线后的客观效果，尽量用数字"></textarea></div>
+    <div class="field"><label>可复用经验</label><textarea id="f_reuse" placeholder="下次遇到类似客户能直接抄什么&#10;- 经验一&#10;- 经验二"></textarea></div>
+  </div>
+
+  <div class="err" id="err"></div>
+  <div class="actions">
+    <button class="btn" onclick="save()">保存到案例库</button>
+    <button class="btn ghost" onclick="downloadDetail()">下载详情页 HTML</button>
+    <button class="btn ghost" onclick="KB.exportCasesJs()">导出 data/cases.js</button>
+  </div>
+</div>
+
+<script src="data/cases.js"></script>
+<script src="assets/store.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const editSlug=new URLSearchParams(location.search).get('edit');
+
+// 行业下拉
+$("f_industry").innerHTML=INDUSTRIES.map(i=>`<option>${i}</option>`).join('');
+$("f_date").value=new Date().toISOString().slice(0,10);
+
+// 编辑模式预填
+if(editSlug){
+  const c=KB.getCase(editSlug);
+  if(c){
+    $("eyebrow").textContent="Edit a case";
+    $("pageTitle").textContent="编辑案例";
+    document.title="编辑案例 — 客户案例知识库";
+    $("f_slug").value=c.slug; $("f_slug").readOnly=true; $("f_slug").style.opacity=.6;
+    $("f_client").value=c.client||""; $("f_title").value=c.title||"";
+    $("f_industry").value=c.industry||INDUSTRIES[0];
+    $("f_summary").value=c.summary||""; $("f_scenarios").value=(c.scenarios||[]).join(", ");
+    $("f_owner").value=c.owner||""; if(c.date)$("f_date").value=c.date; $("f_cover").value=c.cover||"";
+    (c.metrics||[]).forEach((m,i)=>{ if($("f_m"+i+"v")){$("f_m"+i+"v").value=m.v;$("f_m"+i+"l").value=m.l;} });
+  }
+}
+
+function gather(){
+  const metrics=[0,1,2].map(i=>({v:$("f_m"+i+"v").value.trim(),l:$("f_m"+i+"l").value.trim()})).filter(m=>m.v);
+  const scen=$("f_scenarios").value.split(/[,，、]/).map(x=>x.trim()).filter(Boolean);
+  return {
+    slug:$("f_slug").value.trim(), client:$("f_client").value.trim(), title:$("f_title").value.trim(),
+    industry:$("f_industry").value, scenarios:scen, summary:$("f_summary").value.trim(),
+    metrics, cover:$("f_cover").value.trim(), owner:$("f_owner").value.trim(), date:$("f_date").value
+  };
+}
+function sections(){return {bg:$("f_bg").value,arch:$("f_arch").value,impl:$("f_impl").value,result:$("f_result").value,reuse:$("f_reuse").value};}
+function validate(c){
+  if(!/^[a-z0-9-]+$/.test(c.slug))return "文件名 slug 必填，且只能含小写字母、数字、连字符";
+  if(!c.client)return "请填写客户名"; if(!c.title)return "请填写案例标题"; return "";
+}
+function showErr(m){const e=$("err");e.textContent=m;e.style.display=m?"block":"none";if(m)e.scrollIntoView({behavior:"smooth"});}
+
+function save(){
+  const c=gather(), msg=validate(c);
+  if(msg)return showErr(msg);
+  showErr("");
+  KB.upsertCase(c);
+  alert("已保存到案例库（本地）。\n\n下一步：①点「下载详情页 HTML」把文件放进 cases/ 目录；②点「导出 data/cases.js」替换数据文件后提交，团队即可同步。");
+  location.href="index.html";
+}
+function downloadDetail(){
+  const c=gather(), msg=validate(c);
+  if(msg)return showErr(msg);
+  showErr("");
+  KB.download(c.slug+".html", KB.buildDetailHtml(c, sections()), "text/html;charset=utf-8");
+}
+</script>
+</body>
+</html>
